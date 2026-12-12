@@ -299,3 +299,79 @@ def test_correct_score_finetune(bd, resultaten, tmp_path):
     assert "σ ft3 0.4" in pagina and "−0.0014 ± 0.0067" in pagina
     assert "Selectieregel" in pagina and "23.4%" in pagina and "−12.3%" in pagina
     assert "23.4 / 18" in pagina and "Wat kan nog getuned worden" in pagina
+
+
+# --------------------------------------------------------------------------- geplaatste bets
+
+def _bet(wedstrijd, odd, inzet=1.0, status="geplaatst", resultaat=None, week="2026-W50", datum="2026-12-12"):
+    return {"datum": datum, "wedstrijd": wedstrijd, "markt": "correct score sets 3-0", "odd": odd, "inzet": inzet,
+            "status": status, "resultaat": resultaat, "week": week}
+
+
+def test_bets_open(bd):
+    bets = [_bet("A – B", 2.85), _bet("C <x> – D", 1.64)]
+    c = bd.bets_cijfers(bets)
+    assert c["n"] == 2 and c["open"] == 2 and c["afgehandeld"] == 0
+    assert c["ingezet"] == pytest.approx(2.0) and c["uitbetaald"] == pytest.approx(0.0)
+    assert c["mogelijk"] == pytest.approx(4.49)
+    assert c["netto"] is None and c["weken"]["2026-W50"]["netto"] is None
+    h = bd.sectie_bets({"bets": bets})
+    _controleer_html(h)
+    assert "€2,85" in h and "€1,64" in h and "mogelijk" in h   # mogelijke uitbetaling = inzet × odd
+    assert "2,85" in h and "€1,00" in h and "C &lt;x&gt; – D" in h
+    assert "nog geen afgehandelde bets" in h
+    assert "€+" not in h and "+€" not in h and "−€" not in h      # geen winst of verlies bij open bets
+    assert "18+" in h and "Geen tips of advies" in h
+
+
+def test_bets_afgehandeld_winst_verlies_en_totalen(bd):
+    bets = [_bet("A – B", 2.85, status="gewonnen", resultaat=2.85),
+            _bet("C – D", 1.64, status="verloren", resultaat=0),
+            _bet("E – F", 3.0, inzet=2.0, status="ongeldig", resultaat=2.0, week="2026-W51", datum="2026-12-15"),
+            _bet("G – H", 4.0, inzet=1.5, week="2026-W51", datum="2026-12-16")]
+    c = bd.bets_cijfers(bets)
+    assert (c["n"], c["open"], c["afgehandeld"]) == (4, 1, 3)
+    assert c["ingezet"] == pytest.approx(5.5)          # alle bets, ook open
+    assert c["uitbetaald"] == pytest.approx(4.85)      # alleen afgehandeld
+    assert c["netto"] == pytest.approx(0.85)           # 4,85 − 4,00 (afgehandelde inzet)
+    assert c["mogelijk"] == pytest.approx(6.0)
+    w50, w51 = c["weken"]["2026-W50"], c["weken"]["2026-W51"]
+    assert list(c["weken"]) == ["2026-W50", "2026-W51"]
+    assert (w50["ingezet"], w50["uitbetaald"], w50["netto"]) == pytest.approx((2.0, 2.85, 0.85))
+    assert (w51["ingezet"], w51["uitbetaald"], w51["netto"]) == pytest.approx((3.5, 2.0, 0.0))
+    h = bd.sectie_bets({"bets": bets})
+    _controleer_html(h)
+    assert "+€0,85" in h and "€4,85" in h and "€5,50" in h
+    assert '<span class="badge goed">gewonnen</span>' in h and '<span class="badge slecht">verloren</span>' in h
+    assert "3 afgehandeld" in h and "1 open" in h
+    # alleen verlies: netto negatief
+    verlies = bd.bets_cijfers([_bet("C – D", 1.64, status="verloren", resultaat=0)])
+    assert verlies["netto"] == pytest.approx(-1.0)
+    assert "−€1,00" in bd.sectie_bets({"bets": [_bet("C – D", 1.64, status="verloren", resultaat=0)]})
+
+
+def test_bets_week_uit_datum(bd):
+    b = _bet("A – B", 2.0)
+    del b["week"]
+    assert list(bd.bets_cijfers([b])["weken"]) == ["2026-W50"]
+
+
+def test_bets_ontbreekt(bd, tmp_path):
+    assert bd.lees_inhoud(tmp_path)["bets"] is None
+    for inh in (None, {"bets": []}, {"toelichting": "x"}):
+        h = bd.sectie_bets(inh)
+        assert 'class="melding"' in h and "Nog geen geplaatste bets" in h
+
+
+def test_bets_bovenaan_met_echte_bets(bd, resultaten, tmp_path):
+    uit = tmp_path / "site"
+    bd.main(["--resultaten", str(resultaten), "--uit", str(uit)])   # standaard --inhoud: de echte inhoud/
+    pagina = (uit / "index.html").read_text(encoding="utf-8")
+    _controleer_html(pagina)
+    assert pagina.index("<section ") == pagina.index('<section id="bets">')   # eerste sectie na de kop
+    assert re.search(r'<nav class="inhoud"><a href="#bets">Geplaatste bets</a>', pagina)
+    assert "Cameron Menzies – Jack Drayton" in pagina and "Wessel Nijman – Jamai van den Herik" in pagina
+    assert "2,85" in pagina and "1,64" in pagina and "€4,49" in pagina and "€2,00" in pagina
+    assert "2 geplaatst: 2 open" in pagina
+    data = json.loads((uit / "data.json").read_text(encoding="utf-8"))
+    assert [b["odd"] for b in data["inhoud"]["bets"]["bets"]] == [2.85, 1.64]

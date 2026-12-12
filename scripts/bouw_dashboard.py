@@ -34,7 +34,29 @@ Live-bestand ``resultaten/live_2027.json`` (optioneel)::
       ]
     }
 
-Gebruik: ``python scripts/bouw_dashboard.py [--resultaten resultaten] [--uit site]``.
+Geplaatste bets ``inhoud/bets.json`` (optioneel; Franks eigen hobby-inzetten, bovenaan de pagina)::
+
+    {
+      "toelichting": "...",              # optioneel
+      "bets": [
+        {
+          "datum": "2026-12-12",         # ISO-datum
+          "wedstrijd": "A – B",
+          "markt": "correct score sets 3-0",
+          "odd": 2.85,                   # decimale odd
+          "inzet": 1.00,                 # in euro
+          "status": "geplaatst",         # geplaatst (open), gewonnen, verloren of ongeldig
+          "resultaat": null,             # null zolang open; daarna de uitbetaling in euro:
+                                         # 0 bij verlies, inzet × odd bij winst, inzet bij ongeldig
+          "week": "2026-W50"             # optioneel, ISO-week; anders afgeleid uit de datum
+        }
+      ]
+    }
+
+Een bet telt als afgehandeld zodra ``resultaat`` een getal is. Netto winst/verlies = uitbetaling − inzet van de
+afgehandelde bets; open bets tellen wel mee in 'ingezet', niet in de winst.
+
+Gebruik:``python scripts/bouw_dashboard.py [--resultaten resultaten] [--uit site]``.
 """
 
 from __future__ import annotations
@@ -504,6 +526,116 @@ def sectie_live(live) -> str:
             + "</tbody></table></div>")
 
 
+# --------------------------------------------------------------------------- geplaatste bets
+
+BETS_LEEG = "Nog geen geplaatste bets (inhoud/bets.json ontbreekt of is leeg)."
+BETS_DISCLAIMER = "Puur Franks eigen hobby-inzetten, voor de lol. Geen tips of advies. 18+."
+
+
+def euro(x, teken: bool = False) -> str:
+    """€2,85; met ``teken`` +€0,85 of −€1,00 (nul zonder teken)."""
+    if not _getal(x):
+        return STREEP
+    x = round(x, 2)
+    s = MIN if x < 0 else ("+" if teken and x > 0 else "")
+    return f"{s}€{abs(x):.2f}".replace(".", ",")
+
+
+def odd_nl(x) -> str:
+    return f"{x:.2f}".replace(".", ",") if _getal(x) else STREEP
+
+
+def _bet_week(b: dict) -> str:
+    if b.get("week"):
+        return str(b["week"])
+    try:
+        j, w, _ = dt.date.fromisoformat(str(b.get("datum"))).isocalendar()
+        return f"{j}-W{w:02d}"
+    except ValueError:
+        return STREEP
+
+
+def _bet_inzet(b: dict) -> float:
+    return b["inzet"] if _getal(b.get("inzet")) else 0.0
+
+
+def bets_cijfers(bets: list[dict]) -> dict:
+    """Totalen over het WK en per week. Afgehandeld = ``resultaat`` is een getal; netto alleen daarover."""
+    def leeg():
+        return {"n": 0, "open": 0, "afgehandeld": 0, "ingezet": 0.0, "uitbetaald": 0.0, "mogelijk": 0.0,
+                "netto": None}
+
+    def tel(t, b):
+        t["n"] += 1
+        t["ingezet"] += _bet_inzet(b)
+        if _getal(b.get("resultaat")):
+            t["afgehandeld"] += 1
+            t["uitbetaald"] += b["resultaat"]
+            t["netto"] = (t["netto"] or 0.0) + b["resultaat"] - _bet_inzet(b)
+        else:
+            t["open"] += 1
+            if _getal(b.get("odd")):
+                t["mogelijk"] += _bet_inzet(b) * b["odd"]
+
+    totaal, weken = leeg(), {}
+    for b in bets:
+        tel(totaal, b)
+        tel(weken.setdefault(_bet_week(b), leeg()), b)
+    totaal["weken"] = dict(sorted(weken.items()))
+    return totaal
+
+
+def _bet_status(b: dict) -> str:
+    status = str(b.get("status") or ("afgehandeld" if _getal(b.get("resultaat")) else "geplaatst"))
+    klasse = {"gewonnen": " goed", "verloren": " slecht"}.get(status, "")
+    return f'<span class="badge{klasse}">{e(status)}</span>'
+
+
+def sectie_bets(inh) -> str:
+    bets = inh.get("bets") if isinstance(inh, dict) else None
+    bets = [b for b in bets if isinstance(b, dict)] if isinstance(bets, list) else []
+    if not bets:
+        return f'<p class="melding">{e(BETS_LEEG)}</p>'
+    c = bets_cijfers(bets)
+    netto = euro(c["netto"], teken=True) if c["afgehandeld"] else f"{STREEP} <small>(nog geen afgehandelde bets)</small>"
+    open_txt = f"{c['open']} open" + (f" (mogelijke uitbetaling {euro(c['mogelijk'])})" if c["open"] else "")
+    overzicht = [
+        ("Totaal ingezet", euro(c["ingezet"])),
+        ("Totaal uitbetaald (afgehandelde bets)", euro(c["uitbetaald"])),
+        ("Netto winst/verlies WK (afgehandelde bets)", f"<strong>{netto}</strong>"),
+        ("Bets", f"{c['n']} geplaatst: {open_txt}, {c['afgehandeld']} afgehandeld"),
+    ]
+    tabel_overzicht = ('<div class="tabel-wrap"><table><tbody>'
+                       + "".join(f'<tr><th scope="row">{e(k)}</th><td>{v}</td></tr>' for k, v in overzicht)
+                       + "</tbody></table></div>")
+    week_rijen = "".join(
+        f"<tr><td>{e(w)}</td><td>{t['n']}</td><td>{euro(t['ingezet'])}</td><td>{euro(t['uitbetaald'])}</td>"
+        f"<td>{euro(t['netto'], teken=True)}</td></tr>" for w, t in c["weken"].items())
+    week_kop = "".join(f'<th scope="col">{k}</th>' for k in
+                       ["Week", "Bets", "Ingezet", "Uitbetaald", "Netto winst/verlies (afgehandeld)"])
+    rijen = []
+    for b in sorted(bets, key=lambda b: str(b.get("datum", ""))):
+        if _getal(b.get("resultaat")):
+            uitbetaling = euro(b["resultaat"])
+        elif _getal(b.get("odd")):
+            uitbetaling = f"{euro(_bet_inzet(b) * b['odd'])} <small>mogelijk</small>"
+        else:
+            uitbetaling = STREEP
+        cellen = [e(b.get("datum", STREEP)), e(b.get("wedstrijd", STREEP)), e(b.get("markt", STREEP)),
+                  odd_nl(b.get("odd")), euro(b.get("inzet")), uitbetaling, _bet_status(b), e(_bet_week(b))]
+        rijen.append("<tr>" + "".join(f"<td>{x}</td>" for x in cellen) + "</tr>")
+    kop = "".join(f'<th scope="col">{k}</th>' for k in
+                  ["Datum", "Wedstrijd", "Markt", "Odd", "Inzet", "Uitbetaling", "Status", "Week"])
+    return (f'<p class="disclaimer">{e(BETS_DISCLAIMER)}</p>'
+            + tabel_overzicht
+            + f'<h3>Per week</h3><div class="tabel-wrap"><table><thead><tr>{week_kop}</tr></thead>'
+            + f"<tbody>{week_rijen}</tbody></table></div>"
+            + f'<h3>Alle bets</h3><div class="tabel-wrap"><table><thead><tr>{kop}</tr></thead>'
+            + f"<tbody>{''.join(rijen)}</tbody></table></div>"
+            + "<p><small>Bij open bets staat de mogelijke uitbetaling (inzet × odd); na afloop de echte "
+            "uitbetaling (0 bij verlies, inzet bij een ongeldige bet).</small></p>")
+
+
 # --------------------------------------------------------------------------- experimenten en inhoud
 
 EXPERIMENTEN_BESTAND = "experimenten.json"
@@ -522,7 +654,7 @@ def lees_experimenten(resultaten: Path):
 
 def lees_inhoud(map_: Path) -> dict:
     uit = {}
-    for naam in ("aanbeveling", "sentiment", "onderzoek", "ideeen", "roadmap"):
+    for naam in ("bets", "aanbeveling", "sentiment", "onderzoek", "ideeen", "roadmap"):
         pad = Path(map_) / f"{naam}.json"
         uit[naam] = _lees_json(pad) if pad.exists() else None
     return uit
@@ -1437,7 +1569,7 @@ def bouw_html(verzameld: dict, live, nu: dt.datetime | None = None, sha: str | N
     protocol_html = (markdown_html(protocol) if protocol else
                      '<p class="melding">docs/protocol.md niet gevonden.</p>')
     nav = "".join(f'<a href="#{i}">{t}</a>' for i, t in (
-        ("samenvatting", "Samenvatting"), ("werkwijze", "Werkwijze"), ("experimenten", "Experimenten"),
+        ("bets", "Geplaatste bets"), ("samenvatting", "Samenvatting"), ("werkwijze", "Werkwijze"), ("experimenten", "Experimenten"),
         ("vergelijking", "Vergelijking"), ("kalibratie", "Kalibratie"), ("roi", "ROI"), ("inzet", "Inzet in €"), ("correct-score", "Correct score"), ("protocol", "Protocol"), ("ideeen", "Ideeën"),
         ("roadmap", "Roadmap"), ("live", "Live"), ("sentiment", "Sentiment"), ("bronnen", "Bronnen")))
     return f"""<!DOCTYPE html>
@@ -1456,6 +1588,11 @@ def bouw_html(verzameld: dict, live, nu: dt.datetime | None = None, sha: str | N
 <p class="disclaimer"><strong>{e(DISCLAIMER)}</strong> Code en methode: <a href="{REPO_URL}">{e(REPO_URL)}</a>.</p>
 <nav class="inhoud">{nav}</nav>
 </header>
+
+<section id="bets">
+<h2>Geplaatste bets</h2>
+{sectie_bets(inhoud.get("bets"))}
+</section>
 
 <section id="aanbeveling">
 <h2>Huidige aanbeveling</h2>
