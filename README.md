@@ -2,6 +2,22 @@
 
 > **Hobbyproject. Wedden kan verliesgevend zijn. 18+. Geen advies.**
 
+## Wat we nu doen: WK 2026/27
+
+- **Werkwijze.** Per sessie een voorstel, de middag- en de avondsessie apart. Frank zet vaste kleine
+  hobby-inzetten binnen een vast weekbudget en beslist zelf wat hij plaatst. Puur voor de lol: geen tips, geen
+  advies, 18+. Alles wat geplaatst is, staat in [inhoud/bets.json](inhoud/bets.json) en bovenaan het dashboard.
+- **Correct score** ([docs/correct-score.md](docs/correct-score.md)). Het model zet de wedstrijdodds (marge eraf)
+  om in een kans op elke exacte setstand: exacte set-DP met de PDC-regels, holdkans 0,60 en dagvorm σ 0,3. Per
+  wedstrijd is het voorstel de setstand met de hoogste modelkans (selectieregel E037). Een bewezen voorsprong is er
+  niet. `dartswk cs-odds ODD1 ODD2 --sets N --sigma 0.3`.
+- **180s, nieuw** ([docs/180-model.md](docs/180-model.md)). De verwachte legverdeling uit hetzelfde setmodel maal
+  een Poisson per leg, op basis van het aantal 180s per leg van elke speler. Dat geeft kansen en eerlijke odds voor
+  het totaal aantal 180s (over/under), wie de meeste 180s gooit (3-weg) en 180s per speler. Dit is een nieuw
+  hulpmiddel voor de lol, zonder terugtest en zonder bewijs van een voordeel op de markt.
+  `dartswk 180-odds ODD1 ODD2 --sets N --rate1 R1 --rate2 R2`.
+- **Winnaarmarkt.** Geen van de modellen hieronder verslaat de markt; daar wedden we niet op met een eigen model.
+
 ## Doel
 
 Nagaan of een eenvoudig vormmodel (recente averages en checkout% van vóór het toernooi) de wedstrijden op het
@@ -89,6 +105,8 @@ dartswk fetch-events                                     # Dartsorakel-events 20
 dartswk terugtest --model rating --walk-forward --jaren 2024 2025 2026
 dartswk vergelijk                                        # alle modellen, alle splits -> resultaten/vergelijking.*
 dartswk experimenten [--ids E014 E015]                   # register draaien -> resultaten/experimenten.*
+dartswk cs-odds 1.40 3.00 --sets 3 --sigma 0.3           # eerlijke correct-score-odds per setstand
+dartswk 180-odds 1.40 3.00 --sets 3 --rate1 0.30 --rate2 0.20 [--lijnen 7.5 8.5] [--json]   # 180-model
 pytest                                                   # draait zonder netwerk en zonder data/cache
 ```
 
@@ -153,7 +171,7 @@ Niet het hoofdresultaat; opgenomen omdat 1.05 vooraf als regel genoemd was.
 | 2025 → 2026 | 81 | −20.3% | [−45.1%, +9.3%] |
 | Walk-forward totaal (2025+2026) | 132 | −4.1% | [−22.7%, +14.9%] |
 
-### Experimenten (register E001–E023)
+### Experimenten (register E001–E038)
 
 Sinds 29-10-2026 draait elk model via een vast protocol ([docs/protocol.md](docs/protocol.md)): hypothese en
 criterium vooraf in [experimenten/register.json](experimenten/register.json), afstemmen alleen op train,
@@ -163,7 +181,8 @@ in [experimenten/runlog.jsonl](experimenten/runlog.jsonl). Uitkomsten: [resultat
 Kort: **geen enkel experiment haalt het criterium** (walk-forward log-loss in beide testjaren > 1 se onder de markt).
 De beste modellen (logistische regressie met onbestrafte marktlogit, marktblend met krimp, Glicko-achtig in 2025)
 liggen binnen de ruis van de markt. De rating-, Elo- en Glicko-modellen zonder marktinput (E007, E008, E010–E016) zijn in 2026 meer dan 2 se slechter dan de markt.
-GBM is niet gedraaid (geen sklearn).
+GBM is niet gedraaid (geen sklearn). De correct-score-experimenten (E028–E038) staan in
+[docs/correct-score.md](docs/correct-score.md). Het 180-model heeft (nog) geen experiment of terugtest.
 
 ## Dashboard
 
@@ -171,8 +190,10 @@ De tussenstanden staan op <https://frankvandenbrink.github.io/darts-wk-model/>. 
 gebouwd door `scripts/bouw_dashboard.py` (alleen standaardbibliotheek) uit `resultaten/*.json`. De workflow
 `.github/workflows/pages.yml` bouwt en publiceert hem bij elke push naar `main` die `resultaten/`, het script,
 deze README of de workflow wijzigt, en handmatig via *Run workflow*. Lokaal: `python scripts/bouw_dashboard.py`,
-daarna `site/index.html` openen. Tijdens het WK 2026/27 komen voorspellingen en uitslagen in
-`resultaten/live_2027.json`; het schema staat bovenin het script.
+daarna `site/index.html` openen. Bovenaan staan de geplaatste bets uit `inhoud/bets.json`, daarna hoe we het op
+het WK doen (`inhoud/aanbeveling.json`); ook roadmap, ideeën en de sentiment-schets komen uit `inhoud/`. Het
+script kan een live-bestand `resultaten/live_2027.json` tonen (schema bovenin het script), maar dat houden we
+tijdens dit WK niet bij.
 
 ## Conclusie
 

@@ -73,7 +73,8 @@ from pathlib import Path
 
 REPO_URL = "https://github.com/frankvandenbrink/darts-wk-model"
 LIVE_BESTAND = "live_2027.json"
-LIVE_LEEG = "Nog geen voorspellingen; het toernooi start op 11 december 2026."
+LIVE_LEEG = ("Hier komen geen modelvoorspellingen per wedstrijd: tijdens het WK houden we geen live-bestand bij. "
+             "Wat echt geplaatst is, staat bovenaan onder Geplaatste bets.")
 DISCLAIMER = "Hobbyproject. Wedden kan verliesgevend zijn. 18+. Geen advies."
 
 SOORT_LABEL = {"richting": "Vaste richting (train → test)", "walk-forward": "Walk-forward"}
@@ -641,7 +642,8 @@ def sectie_bets(inh) -> str:
 EXPERIMENTEN_BESTAND = "experimenten.json"
 KERNMODELLEN = ["E001", "E006", "E007", "E009", "E014", "E015", "E017", "E020"]   # kalibratieplots
 ROI_MODELLEN = ["E003", "E004", "E002", "E006", "E009", "E014", "E015", "E020"]   # winstverloop
-VRIENDEN_LEEG = "Komt later: een eenvoudige pagina voor vrienden met de voorspellingen per speeldag."
+VRIENDEN_LEEG = ("Een aparte vriendenpagina is er nog niet. Hoe we het op het WK doen en welke bets geplaatst zijn, "
+                 "staat bovenaan het dashboard.")
 
 
 def lees_experimenten(resultaten: Path):
@@ -684,8 +686,11 @@ def sectie_aanbeveling(inh) -> str:
     if not isinstance(inh, dict):
         return '<p class="melding">Nog geen aanbeveling (inhoud/aanbeveling.json ontbreekt).</p>'
     punten = "".join(f"<li>{e(p)}</li>" for p in inh.get("punten", []))
+    blokken = "".join(f"<h4>{e(b.get('kop', ''))}</h4><ul>" + "".join(f"<li>{e(p)}</li>" for p in b.get("punten", []))
+                      + "</ul>" for b in inh.get("blokken", []) if isinstance(b, dict))
     meta = f"<p><small>bijgewerkt: {e(inh['bijgewerkt'])}</small></p>" if inh.get("bijgewerkt") else ""
-    return f"<h3>{e(inh.get('titel', 'Huidige aanbeveling'))}</h3><ul>{punten}</ul>{meta}"
+    return (f"<h3>{e(inh.get('titel', 'Huidige aanbeveling'))}</h3>" + (f"<ul>{punten}</ul>" if punten else "")
+            + blokken + meta)
 
 
 def sectie_samenvatting(exp) -> str:
@@ -1087,11 +1092,13 @@ aangenomen bookmakermarge, niet met echte TOTO-odds.</p>"""]
 (bull opnieuw geeft hetzelfde tot op 0,0001).</li>
 <li>Keuze per wedstrijd: de setstand met de <strong>hoogste kans</strong>. De EV-regel wint alleen als de bookmaker
 zonder dagvorm prijst en de marge vooral op de lange odds legt; dat weten we pas als we echte TOTO-odds zien.</li>
-<li>Meerdere picks per avond mag, maar alleen waar de TOTO-odd minstens 10% boven de eerlijke odd ligt.</li>
+<li><code>dartswk cs-odds</code> geeft per setstand ook een minimumodd (eerlijk + 10%) om de TOTO-odd mee te
+vergelijken.</li>
 </ul>
 <h3>Wat kan nog getuned worden</h3><ul>
-<li><strong>Echte TOTO-correct-score-odds</strong> handmatig noteren in de eerste WK-week: dan kennen we de marge en
-de manier van prijzen, en kunnen we de selectieregel (kans vs EV) echt toetsen. Dit is de belangrijkste stap.</li>
+<li><strong>Echte TOTO-correct-score-odds</strong> handmatig noteren tijdens het WK (de odds van onze eigen bets staan
+al bovenaan): dan kennen we de marge en de manier van prijzen, en kunnen we de selectieregel (kans vs EV) echt
+toetsen. Dit is de belangrijkste stap.</li>
 <li>Gooien-eerst per set: zodra bekend is wie de bull wint (live, vlak voor de wedstrijd) kan de verdeling iets
 scherper; historisch hebben we die data niet.</li>
 <li>Hold/break per speler: gratis per-speler-data voor 2026 ontbreekt (Dartsorakel-events voor 2026 zitten achter de
@@ -1101,12 +1108,67 @@ train, zodra er een gratis bron voor de bijbehorende slotodds is.</li>
 <li>Waarom first to 3 minder beslissende sets heeft: momentum (κ 0,3) verklaart de tekorten in de diagnose, maar
 helpt de log-loss niet; mogelijk is het toeval (z ≈ −1 tot −2 per jaar).</li>
 </ul>
-<h3>Advies</h3><ul>
+<h3>Zo gebruiken we het op het WK</h3><ul>
 <li>Geen bewezen voorsprong: correct score blijft vooral een leuke gok met een hogere marge dan winnaar-markten.</li>
-<li>In first to 3 vooral naar whitewashes (3-0) kijken, 3-2 niet spelen.</li>
-<li>Kleine vaste inzet (€1–2), samen hooguit €10 per week binnen het budget van €50, en elke bet pas na akkoord.</li>
+<li>Per sessie (middag en avond apart) een voorstel: per wedstrijd de setstand met de hoogste modelkans (E037). In
+first to 3 is dat 3-1 voor de favoriet, of 3-0 vanaf ongeveer 70% winkans; 3-2 is nooit de hoogste kans.</li>
+<li>Vaste kleine hobby-inzetten binnen een vast weekbudget; Frank beslist zelf wat hij plaatst. Geen tips of
+advies. 18+.</li>
 </ul>""")
     return "\n".join(delen)
+
+
+LEGS_KANSEN = (0.5, 0.7, 0.9)
+
+
+def tabel_legs(sigma: float = 0.3, hold: float = 0.6) -> str:
+    """Verwacht aantal legs per format en winkans van de favoriet (180-model, geen odds per wedstrijd)."""
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+        from dartswk import honderdtachtig as h
+    except Exception as fout:  # pragma: no cover
+        return f'<p class="melding">Legtabel niet beschikbaar: {e(fout)}</p>'
+    formats = (3, 4, 5, 6, 7)
+    rijen = []
+    for p in LEGS_KANSEN:
+        cellen = []
+        for n in formats:
+            pl = h.legverdeling(p, n, hold, sigma)
+            cellen.append(f"<td>{fmt(sum(l * q for l, q in enumerate(pl)), 1).replace('.', ',')}</td>")
+        rijen.append(f"<tr><td>{p:.0%}</td>{''.join(cellen)}</tr>")
+    kop = "".join(f"<th>first to {n}</th>" for n in formats)
+    return (f'<div class="tabel-wrap"><table><thead><tr><th>Kans fav. wint</th>{kop}</tr></thead>'
+            f'<tbody>{"".join(rijen)}</tbody></table></div>')
+
+
+def sectie_180() -> str:
+    return f"""<p class="disclaimer">Nieuw hulpmiddel voor de lol. Er is geen terugtest en geen bewijs dat het een
+voordeel op de markt geeft. Geen tips of advies. 18+.</p>
+<p>Hoeveel 180s vallen er in een wedstrijd, en wie gooit er de meeste? Dat hangt vooral af van hoe lang de wedstrijd
+duurt. Het model rekent in twee stappen:</p>
+<ol>
+<li><strong>Hoeveel legs?</strong> Hetzelfde setmodel als bij correct score (marktkans zonder marge, holdkans 0,60,
+dagvorm σ 0,3, PDC-regels) houdt ook het aantal gespeelde legs bij. Dat geeft de kans op elk aantal legs.</li>
+<li><strong>Hoeveel 180s per leg?</strong> Per speler een gemiddeld aantal 180s per leg. Bij een gegeven aantal legs
+is het aantal 180s van elke speler Poisson-verdeeld; samen met de kans op elk aantal legs geeft dat de verdeling van
+de 180s.</li>
+</ol>
+<p>Daaruit volgen kansen en eerlijke odds (1/kans, zonder marge) voor het <strong>totaal aantal 180s</strong>
+(over/under), <strong>meeste 180s</strong> (speler 1, gelijk, speler 2) en <strong>180s per speler</strong>
+(over/under). Het verwachte aantal 180s is het verwachte aantal legs maal het aantal 180s per leg.</p>
+<h3>Verwacht aantal legs (σ 0,3, hold 0,60)</h3>
+<p>Algemene tabel uit het model, geen odds per wedstrijd. Hoe groter de favoriet, hoe korter de wedstrijd.</p>
+{tabel_legs()}
+<h3>Wat het niet weet</h3><ul>
+<li>Het aantal 180s per leg vullen we zelf in; het model haalt niets op en past het niet aan op de tegenstander of
+de vorm van de dag.</li>
+<li>Poisson per leg kan de spreiding onderschatten: avonden met heel veel of heel weinig 180s zijn dan
+waarschijnlijker dan het model zegt.</li>
+<li>Er zijn geen historische 180-odds en geen 180-tellingen per wedstrijd in de repo, dus nog geen terugtest.</li>
+</ul>
+<p>Voor een concrete wedstrijd: <code>dartswk 180-odds 1.40 3.00 --sets 3 --rate1 0.30 --rate2 0.20</code>
+(odds van de wedstrijdwinnaar, sets om te winnen, 180s per leg van beide spelers). Uitleg:
+<a href="{REPO_URL}/blob/main/docs/180-model.md">docs/180-model.md</a>.</p>"""
 
 
 def svg_inzet_weken(us: list[dict]) -> str:
@@ -1569,8 +1631,8 @@ def bouw_html(verzameld: dict, live, nu: dt.datetime | None = None, sha: str | N
     protocol_html = (markdown_html(protocol) if protocol else
                      '<p class="melding">docs/protocol.md niet gevonden.</p>')
     nav = "".join(f'<a href="#{i}">{t}</a>' for i, t in (
-        ("bets", "Geplaatste bets"), ("samenvatting", "Samenvatting"), ("werkwijze", "Werkwijze"), ("experimenten", "Experimenten"),
-        ("vergelijking", "Vergelijking"), ("kalibratie", "Kalibratie"), ("roi", "ROI"), ("inzet", "Inzet in €"), ("correct-score", "Correct score"), ("protocol", "Protocol"), ("ideeen", "Ideeën"),
+        ("bets", "Geplaatste bets"), ("aanbeveling", "Zo doen we het"), ("samenvatting", "Samenvatting"), ("werkwijze", "Werkwijze"), ("experimenten", "Experimenten"),
+        ("vergelijking", "Vergelijking"), ("kalibratie", "Kalibratie"), ("roi", "ROI"), ("inzet", "Inzet in €"), ("correct-score", "Correct score"), ("model-180", "180-model"), ("protocol", "Protocol"), ("ideeen", "Ideeën"),
         ("roadmap", "Roadmap"), ("live", "Live"), ("sentiment", "Sentiment"), ("bronnen", "Bronnen")))
     return f"""<!DOCTYPE html>
 <html lang="nl">
@@ -1595,7 +1657,7 @@ def bouw_html(verzameld: dict, live, nu: dt.datetime | None = None, sha: str | N
 </section>
 
 <section id="aanbeveling">
-<h2>Huidige aanbeveling</h2>
+<h2>Zo doen we het op het WK 2026/27</h2>
 {sectie_aanbeveling(inhoud.get("aanbeveling"))}
 </section>
 
@@ -1637,6 +1699,11 @@ def bouw_html(verzameld: dict, live, nu: dt.datetime | None = None, sha: str | N
 <section id="correct-score">
 <h2>Correct score: exacte setstand (E029–E038)</h2>
 {sectie_correct_score(experimenten)}
+</section>
+
+<section id="model-180">
+<h2>180-model: totaal, meeste 180s en per speler (nieuw)</h2>
+{sectie_180()}
 </section>
 
 <section id="protocol">

@@ -1,4 +1,4 @@
-"""Opdrachtregel: dartswk fetch | fetch-events | dataset | terugtest | vergelijk | experimenten."""
+"""Opdrachtregel: dartswk fetch | fetch-events | dataset | terugtest | vergelijk | experimenten | cs-odds | 180-odds."""
 from __future__ import annotations
 
 import argparse
@@ -90,6 +90,24 @@ def _cs_odds(a):
     return 0
 
 
+def _odds_180(a):
+    import json
+
+    from .evaluatie import markt_proportioneel
+    from .honderdtachtig import bereken, tabel
+    p = markt_proportioneel(a.odd1, a.odd2)
+    try:
+        res = bereken(p, a.sets, a.rate1, a.rate2, a.sigma, a.hold, a.lijnen)
+    except ValueError as fout:
+        sys.exit(f"fout: {fout}")
+    if a.json:
+        print(json.dumps({"speler1": a.speler1, "speler2": a.speler2, "odd1": a.odd1, "odd2": a.odd2, **res},
+                         indent=1, ensure_ascii=False))
+    else:
+        print(tabel(res, a.speler1, a.speler2))
+    return 0
+
+
 def _meld(meld):
     for j, ms in meld.items():
         r = f"WK{j}: " + ("; ".join(ms) if ms else "geen meldingen")
@@ -139,6 +157,20 @@ def main(argv=None):
                    help="sudden-death-leg bij 5-5: wissel volgen of opnieuw om de bull (E036)")
     c.add_argument("--buffer", type=float, default=0.10, help="vereiste voorsprong boven eerlijk (standaard 10%%)")
     c.set_defaults(func=_cs_odds)
+
+    h = sub.add_parser("180-odds", help="eerlijke 180-odds (totaal, meeste 180s, per speler) uit de wedstrijdodds")
+    h.add_argument("odd1", type=float, help="odd speler 1 (wedstrijdwinnaar)")
+    h.add_argument("odd2", type=float, help="odd speler 2")
+    h.add_argument("--sets", type=int, required=True, help="sets nodig om te winnen (R1/R2 3, R3/R4 4, KF 5, HF 6, F 7)")
+    h.add_argument("--rate1", type=float, required=True, help="gemiddeld aantal 180s per leg van speler 1")
+    h.add_argument("--rate2", type=float, required=True, help="gemiddeld aantal 180s per leg van speler 2")
+    h.add_argument("--sigma", type=float, default=0.3, help="dagvorm-spreiding (standaard 0.3, zoals bij cs-odds)")
+    h.add_argument("--hold", type=float, default=0.6)
+    h.add_argument("--lijnen", type=float, nargs="+", help="eigen halve lijnen voor totaal 180s (bijv. 6.5 7.5)")
+    h.add_argument("--speler1", default="speler 1", help="naam speler 1 in de tabel")
+    h.add_argument("--speler2", default="speler 2", help="naam speler 2 in de tabel")
+    h.add_argument("--json", action="store_true", help="uitvoer als JSON-object")
+    h.set_defaults(func=_odds_180)
 
     a = p.parse_args(argv)
     a.func(a)
