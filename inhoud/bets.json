@@ -20,6 +20,66 @@
    "status": "verloren",
    "resultaat": 0.0,
    "week": "2026-W50"
+  },
+  {
+   "datum": "2026-12-12",
+   "wedstrijd": "Maik Kuivenhoven – Adam Sevada",
+   "markt": "correct score sets 3-0",
+   "odd": 3.45,
+   "inzet": 1.0,
+   "status": "geplaatst",
+   "resultaat": null,
+   "week": "2026-W50"
+  },
+  {
+   "datum": "2026-12-12",
+   "wedstrijd": "Niels Zonneveld – Gary Mawson",
+   "markt": "correct score sets 3-2",
+   "odd": 11.5,
+   "inzet": 2.0,
+   "status": "geplaatst",
+   "resultaat": null,
+   "week": "2026-W50"
+  },
+  {
+   "datum": "2026-12-12",
+   "wedstrijd": "James Wade – Beau Greaves",
+   "markt": "correct score sets 3-0",
+   "odd": 3.3,
+   "inzet": 1.0,
+   "status": "geplaatst",
+   "resultaat": null,
+   "week": "2026-W50"
+  },
+  {
+   "datum": "2026-12-12",
+   "wedstrijd": "Gabriel Clemens – Mal Cuming",
+   "markt": "correct score sets 3-0",
+   "odd": 3.5,
+   "inzet": 1.0,
+   "status": "geplaatst",
+   "resultaat": null,
+   "week": "2026-W50"
+  },
+  {
+   "datum": "2026-12-12",
+   "wedstrijd": "James Wade – Beau Greaves",
+   "markt": "meeste 180s: Wade",
+   "odd": 2.95,
+   "inzet": 1.0,
+   "status": "geplaatst",
+   "resultaat": null,
+   "week": "2026-W50"
+  },
+  {
+   "datum": "2026-12-12",
+   "wedstrijd": "Gabriel Clemens – Mal Cuming",
+   "markt": "totaal 180s onder 8.5",
+   "odd": 2.05,
+   "inzet": 1.0,
+   "status": "geplaatst",
+   "resultaat": null,
+   "week": "2026-W50"
   }
  ]
 }

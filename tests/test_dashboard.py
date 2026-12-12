@@ -373,8 +373,15 @@ def test_bets_bovenaan_met_echte_bets(bd, resultaten, tmp_path):
     assert "Cameron Menzies – Jack Drayton" in pagina and "Wessel Nijman – Jamai van den Herik" in pagina
     assert "2,85" in pagina and "1,64" in pagina   # echte inhoud: status/uitbetaling verandert per speeldag
     assert re.search(r"\d+ geplaatst: \d+ open", pagina)
+    # data.json volgt inhoud/bets.json; die groeit per speeldag, dus geen vaste lijst
     data = json.loads((uit / "data.json").read_text(encoding="utf-8"))
-    assert [b["odd"] for b in data["inhoud"]["bets"]["bets"]] == [2.85, 1.64]
+    echt = json.loads((SCRIPT.parent.parent / "inhoud" / "bets.json").read_text(encoding="utf-8"))["bets"]
+    bets = data["inhoud"]["bets"]["bets"]
+    assert [b["odd"] for b in bets] == [b["odd"] for b in echt]
+    velden = {"datum", "wedstrijd", "markt", "odd", "inzet", "status", "resultaat", "week"}
+    assert all(velden <= b.keys() for b in bets)
+    assert [(b["wedstrijd"], b["odd"]) for b in bets[:2]] == [
+        ("Cameron Menzies – Jack Drayton", 2.85), ("Wessel Nijman – Jamai van den Herik", 1.64)]
 
 
 def test_uitleg_werkwijze_en_180_model(bd, resultaten, tmp_path):
