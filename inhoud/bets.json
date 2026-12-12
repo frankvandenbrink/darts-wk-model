@@ -1,7 +1,25 @@
 {
  "toelichting": "Franks eigen hobby-inzetten bij het WK darts 2026/27, voor de lol. Geen tips of advies.",
  "bets": [
-  {"datum": "2026-12-12", "wedstrijd": "Cameron Menzies – Jack Drayton", "markt": "correct score sets 3-0", "odd": 2.85, "inzet": 1.00, "status": "geplaatst", "resultaat": null, "week": "2026-W50"},
-  {"datum": "2026-12-12", "wedstrijd": "Wessel Nijman – Jamai van den Herik", "markt": "correct score sets 3-0", "odd": 1.64, "inzet": 1.00, "status": "geplaatst", "resultaat": null, "week": "2026-W50"}
+  {
+   "datum": "2026-12-12",
+   "wedstrijd": "Cameron Menzies – Jack Drayton",
+   "markt": "correct score sets 3-0",
+   "odd": 2.85,
+   "inzet": 1.0,
+   "status": "verloren",
+   "resultaat": 0.0,
+   "week": "2026-W50"
+  },
+  {
+   "datum": "2026-12-12",
+   "wedstrijd": "Wessel Nijman – Jamai van den Herik",
+   "markt": "correct score sets 3-0",
+   "odd": 1.64,
+   "inzet": 1.0,
+   "status": "verloren",
+   "resultaat": 0.0,
+   "week": "2026-W50"
+  }
  ]
 }

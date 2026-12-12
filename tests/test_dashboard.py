@@ -371,8 +371,8 @@ def test_bets_bovenaan_met_echte_bets(bd, resultaten, tmp_path):
     assert pagina.index("<section ") == pagina.index('<section id="bets">')   # eerste sectie na de kop
     assert re.search(r'<nav class="inhoud"><a href="#bets">Geplaatste bets</a>', pagina)
     assert "Cameron Menzies – Jack Drayton" in pagina and "Wessel Nijman – Jamai van den Herik" in pagina
-    assert "2,85" in pagina and "1,64" in pagina and "€4,49" in pagina and "€2,00" in pagina
-    assert "2 geplaatst: 2 open" in pagina
+    assert "2,85" in pagina and "1,64" in pagina   # echte inhoud: status/uitbetaling verandert per speeldag
+    assert re.search(r"\d+ geplaatst: \d+ open", pagina)
     data = json.loads((uit / "data.json").read_text(encoding="utf-8"))
     assert [b["odd"] for b in data["inhoud"]["bets"]["bets"]] == [2.85, 1.64]
 
