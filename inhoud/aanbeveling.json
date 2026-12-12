@@ -1,14 +1,38 @@
 {
- "titel": "Huidige aanbeveling (Bull, 29-10-2026)",
- "bijgewerkt": "2026-10-29",
- "punten": [
-  "Geen van de 22 gedraaide experimenten verslaat de markt in de walk-forward (WK 2025 en WK 2026). Het vooraf vastgelegde criterium (log-loss in beide jaren meer dan 1 se onder de markt) haalt niemand.",
-  "De modellen die het dichtst bij de markt komen, gebruiken de markt zelf als input (logreg met marktlogit E017, marktblend met krimp E020, afgevlakte markt E002). Eigen modellen zonder markt (vorm, rating, Elo, Glicko) zijn in WK 2026 aantoonbaar slechter dan de markt.",
-  "De positieve ROI's (+15% tot +40%) hebben allemaal een 90%-interval dat ruim onder 0 begint en lopen gelijk op met 'blind op de underdog' in het upsetjaar 2025 (+25%). Dat is geluk van het jaar, geen voorsprong.",
-  "Dus: nog geen echt geld inzetten op basis van het model. Eerst een papieren test: in november bij elke PDC-wedstrijd die we volgen vooraf de kans vastleggen en de odd handmatig loggen.",
-  "Wil Frank tijdens het WK toch voor de leuk wedden: kleine vaste inzetten van €2 tot €5 per bet, binnen het weekbudget van €50, alleen als eigen kans × odd > 1,05 en alleen na Franks akkoord per bet.",
-  "Stopregel: is het weekbudget op, dan stoppen we die week. Staan we na ronde 2 meer dan €50 in totaal achter, of ligt de log-loss van het model na 64 wedstrijden boven die van de markt, dan pauzeren we de modelbets en loggen we alleen nog.",
-  "Verder werken: meer toetsdata (andere PDC-toernooien met rechtmatig verkregen odds), betere ratingdata, en elke nieuwe poging eerst in het register zetten met hypothese en criterium.",
-  "Correct score (E029–E038, zie #correct-score): geen bewezen voorsprong. Standaard blijft hold 0,60 + dagvorm σ 0,3 (verfijningen E032–E036 hielpen niet), keuze per wedstrijd = setstand met hoogste kans. Dagvorm beschrijft de setstanden beter: in first to 3 komt 3-2 veel minder vaak voor dan gedacht, whitewashes vaker. Alleen voor de lol: €1–2 per bet, alleen als de TOTO-odd ≥ eerlijke odd + 10% (dartswk cs-odds), na Franks akkoord."
+ "titel": "Kort: wat we doen en wat we weten",
+ "bijgewerkt": "2026-12-12",
+ "blokken": [
+  {
+   "kop": "Werkwijze",
+   "punten": [
+    "Per sessie een voorstel: de middagsessie en de avondsessie apart. Frank beslist zelf wat hij plaatst.",
+    "Vaste kleine hobby-inzetten binnen een vast weekbudget. Is het weekbudget op, dan stoppen we die week.",
+    "Puur voor de lol. Wat hier staat zijn geen tips en geen advies. Wedden kan verliesgevend zijn. 18+.",
+    "Alles wat echt geplaatst is, staat bovenaan onder 'Geplaatste bets', met de odd, de inzet en na afloop de uitkomst."
+   ]
+  },
+  {
+   "kop": "Correct score (exacte setstand)",
+   "punten": [
+    "Het correct-score-model rekent de wedstrijdodds (marge eraf) om in een kans op elke exacte setstand: exacte set-DP met de PDC-regels, holdkans 0,60 en dagvorm σ 0,3 (E030).",
+    "Per wedstrijd is het voorstel de setstand met de hoogste modelkans (selectieregel E037). In first to 3 is dat 3-1 voor de favoriet, of 3-0 bij een duidelijke favoriet.",
+    "Geen bewezen voorsprong: in de terugtest (E031, E037) ligt de ROI bij een realistische correct-score-marge rond of onder nul. Zie de sectie Correct score."
+   ]
+  },
+  {
+   "kop": "180s (nieuw)",
+   "punten": [
+    "Nieuw hulpmiddel: het 180-model neemt de verwachte legverdeling uit hetzelfde setmodel en rekent per leg met een Poisson-verdeling op basis van het aantal 180s per leg van elke speler.",
+    "Daarmee: totaal aantal 180s (over/under), wie gooit de meeste 180s (3-weg) en 180s per speler, met kansen en eerlijke odds.",
+    "Eerlijk gezegd: dit is nieuw en voor de lol. Er is geen terugtest en geen bewijs dat het een voordeel op de markt geeft. Zie de sectie 180-model."
+   ]
+  },
+  {
+   "kop": "Wat de terugtests zeggen",
+   "punten": [
+    "Geen van de gedraaide experimenten verslaat de markt op de wedstrijdwinnaar in de walk-forward (WK 2025 en WK 2026). Het vooraf vastgelegde criterium haalt niemand.",
+    "De positieve ROI's van sommige modellen hebben een 90%-interval dat ruim onder 0 begint en lopen gelijk op met 'blind op de underdog' in het upsetjaar 2025. Dat is geluk van het jaar, geen voorsprong."
+   ]
+  }
  ]
 }

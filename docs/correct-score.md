@@ -58,16 +58,22 @@ betaalmuur).
 Nieuwe standaard: ongewijzigd (hold 0,60, σ 0,3, κ 0, tie-break 'wissel'); keuze per wedstrijd = hoogste kans.
 `dartswk cs-odds` heeft nu ook `--kappa` en `--tiebreak`.
 
+Dezelfde set-DP levert ook de verdeling van het aantal legs voor het 180-model, zie [180-model.md](180-model.md).
+
 ## Beperkingen
 
 - Geen historische correct-score-odds; de ROI rekent met eerlijke odds min een aangenomen marge.
   Correct-score-marges liggen bij bookmakers duidelijk hoger dan bij winnaar-markten.
 - TOTO-odds mogen we niet scrapen; handmatig noteren is de enige weg.
 
-## Advies
+## Gebruik op het WK 2026/27
 
-- Geen bewezen voorsprong. Correct score is voor de lol, met kleine inzet (€1–2, hooguit €10 per week binnen
-  het weekbudget van €50) en alleen na Franks akkoord per bet.
-- Alleen spelen als de TOTO-odd ≥ eerlijke odd (σ 0,3) + 10%: `dartswk cs-odds ODD1 ODD2 --sets 3 --sigma 0.3`.
-  In first to 3 vooral whitewashes bekijken; geen 3-2.
-- Eerste WK-week: TOTO-odds handmatig loggen (papieren test) om de echte marge te meten.
+- Geen bewezen voorsprong. Correct score is voor de lol: Frank zet kleine vaste hobby-inzetten binnen een vast
+  weekbudget. Geen tips of advies.
+- Per sessie (middag en avond apart) een voorstel: per wedstrijd de setstand met de **hoogste modelkans**
+  (selectieregel E037), berekend met `dartswk cs-odds ODD1 ODD2 --sets N --sigma 0.3`. In first to 3 is dat
+  3-1 voor de favoriet, en 3-0 vanaf ongeveer 70% winkans; 3-2 is nooit de hoogste kans.
+- `cs-odds` geeft per setstand ook de eerlijke odd en een minimumodd (eerlijk + 10%) om de TOTO-odd mee te
+  vergelijken.
+- De geplaatste bets met hun TOTO-odd staan in `inhoud/bets.json` en bovenaan het dashboard. Daarmee zien we
+  gaandeweg ook wat de echte correct-score-marge is.

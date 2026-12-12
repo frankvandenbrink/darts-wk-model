@@ -136,8 +136,8 @@ def _interp(n: int, hold: float, d: np.ndarray, kappa: float = 0.0, tiebreak: st
     return m[i] * (1 - f) + m[i + 1] * f
 
 
-@lru_cache(maxsize=200_000)
-def _verdeling(p: float, n: int, hold: float, sigma: float, kappa: float, tiebreak: str) -> tuple:
+def _d0(p: float, n: int, hold: float, sigma: float, kappa: float = 0.0, tiebreak: str = "wissel") -> float:
+    """Legverschil d0 zodat de wedstrijdkans, gemiddeld over de dagvorm d0 + σ·z, gelijk is aan p."""
     ds, _, winst = _tabel(n, hold, kappa, tiebreak)
     lo, hi = D_MIN, D_MAX  # binnenin wordt d geclipt; vaste grenzen werken ook bij grote σ
     for _ in range(50):  # bisectie op d0 alleen via de wedstrijdkans (stijgt monotoon in d)
@@ -146,7 +146,13 @@ def _verdeling(p: float, n: int, hold: float, sigma: float, kappa: float, tiebre
             lo = mid
         else:
             hi = mid
-    v = (_interp(n, hold, (lo + hi) / 2 + sigma * _GH_X, kappa, tiebreak) * _GH_W[:, None]).sum(axis=0)
+    return (lo + hi) / 2
+
+
+@lru_cache(maxsize=200_000)
+def _verdeling(p: float, n: int, hold: float, sigma: float, kappa: float, tiebreak: str) -> tuple:
+    d0 = _d0(p, n, hold, sigma, kappa, tiebreak)
+    v = (_interp(n, hold, d0 + sigma * _GH_X, kappa, tiebreak) * _GH_W[:, None]).sum(axis=0)
     return tuple(map(float, v / v.sum()))
 
 

@@ -375,3 +375,27 @@ def test_bets_bovenaan_met_echte_bets(bd, resultaten, tmp_path):
     assert "2 geplaatst: 2 open" in pagina
     data = json.loads((uit / "data.json").read_text(encoding="utf-8"))
     assert [b["odd"] for b in data["inhoud"]["bets"]["bets"]] == [2.85, 1.64]
+
+
+def test_uitleg_werkwijze_en_180_model(bd, resultaten, tmp_path):
+    uit = tmp_path / "site"
+    bd.main(["--resultaten", str(resultaten), "--uit", str(uit)])   # echte inhoud/
+    pagina = (uit / "index.html").read_text(encoding="utf-8")
+    _controleer_html(pagina)
+    # bets blijven bovenaan, daarna de werkwijze op het WK
+    assert pagina.index("<section ") == pagina.index('<section id="bets">')
+    assert pagina.index('<section id="bets">') < pagina.index('<section id="aanbeveling">') < pagina.index(
+        '<section id="samenvatting">')
+    assert "Zo doen we het op het WK 2026/27" in pagina and 'href="#aanbeveling"' in pagina
+    assert "middagsessie en de avondsessie apart" in pagina and "vast weekbudget" in pagina
+    assert "geen tips en geen advies" in pagina and "18+" in pagina
+    assert "hoogste modelkans (selectieregel E037)" in pagina
+    # 180-model: uitleg, eerlijkheid en de opdracht
+    assert 'id="model-180"' in pagina and 'href="#model-180"' in pagina
+    assert "Poisson" in pagina and "meeste 180s" in pagina and "180s per speler" in pagina
+    assert "geen terugtest" in pagina and "dartswk 180-odds" in pagina
+    assert "blob/main/docs/180-model.md" in pagina
+    assert "16,9" in pagina   # verwacht aantal legs, first to 3 bij 50%
+    # geen meldingen meer alsof het WK nog moet beginnen
+    assert "het toernooi start op 11 december" not in pagina
+    assert "bouwen pas vlak voor het WK" not in pagina and "papieren test" not in pagina
