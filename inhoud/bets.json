@@ -27,8 +27,8 @@
    "markt": "correct score sets 3-0",
    "odd": 3.45,
    "inzet": 1.0,
-   "status": "geplaatst",
-   "resultaat": null,
+   "status": "verloren",
+   "resultaat": 0.0,
    "week": "2026-W50"
   },
   {
@@ -37,8 +37,8 @@
    "markt": "correct score sets 3-2",
    "odd": 11.5,
    "inzet": 2.0,
-   "status": "geplaatst",
-   "resultaat": null,
+   "status": "verloren",
+   "resultaat": 0.0,
    "week": "2026-W50"
   },
   {
@@ -47,8 +47,8 @@
    "markt": "correct score sets 3-0",
    "odd": 3.3,
    "inzet": 1.0,
-   "status": "geplaatst",
-   "resultaat": null,
+   "status": "verloren",
+   "resultaat": 0.0,
    "week": "2026-W50"
   },
   {
@@ -57,8 +57,8 @@
    "markt": "correct score sets 3-0",
    "odd": 3.5,
    "inzet": 1.0,
-   "status": "geplaatst",
-   "resultaat": null,
+   "status": "verloren",
+   "resultaat": 0.0,
    "week": "2026-W50"
   },
   {
@@ -67,8 +67,8 @@
    "markt": "meeste 180s: Wade",
    "odd": 2.95,
    "inzet": 1.0,
-   "status": "geplaatst",
-   "resultaat": null,
+   "status": "verloren",
+   "resultaat": 0.0,
    "week": "2026-W50"
   },
   {
@@ -77,8 +77,8 @@
    "markt": "totaal 180s onder 8.5",
    "odd": 2.05,
    "inzet": 1.0,
-   "status": "geplaatst",
-   "resultaat": null,
+   "status": "gewonnen",
+   "resultaat": 2.05,
    "week": "2026-W50"
   }
  ]
