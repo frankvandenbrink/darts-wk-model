@@ -90,6 +90,16 @@
    "status": "gewonnen",
    "resultaat": 4.34,
    "week": "2026-W50"
+  },
+  {
+   "datum": "2026-12-13",
+   "wedstrijd": "Lukas Wenig – Vicky Pruim",
+   "markt": "correct score sets 3-2",
+   "odd": 11.5,
+   "inzet": 1.0,
+   "status": "geplaatst",
+   "resultaat": null,
+   "week": "2026-W50"
   }
  ]
 }
