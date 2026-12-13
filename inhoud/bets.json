@@ -80,6 +80,16 @@
    "status": "gewonnen",
    "resultaat": 2.05,
    "week": "2026-W50"
+  },
+  {
+   "datum": "2026-12-13",
+   "wedstrijd": "Chris Dobey – Cor Dekker",
+   "markt": "180s Chris Dobey boven 5.5",
+   "odd": 2.17,
+   "inzet": 2.0,
+   "status": "geplaatst",
+   "resultaat": null,
+   "week": "2026-W50"
   }
  ]
 }
