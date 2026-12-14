@@ -1,105 +1,105 @@
 {
-  "toelichting": "Franks eigen hobby-inzetten bij het WK darts 2026/27, voor de lol. Geen tips of advies.",
-  "bets": [
-    {
-      "datum": "2026-12-12",
-      "wedstrijd": "Cameron Menzies – Jack Drayton",
-      "markt": "correct score sets 3-0",
-      "odd": 2.85,
-      "inzet": 1.0,
-      "status": "verloren",
-      "resultaat": 0.0,
-      "week": "2026-W50"
-    },
-    {
-      "datum": "2026-12-12",
-      "wedstrijd": "Wessel Nijman – Jamai van den Herik",
-      "markt": "correct score sets 3-0",
-      "odd": 1.64,
-      "inzet": 1.0,
-      "status": "verloren",
-      "resultaat": 0.0,
-      "week": "2026-W50"
-    },
-    {
-      "datum": "2026-12-12",
-      "wedstrijd": "Maik Kuivenhoven – Adam Sevada",
-      "markt": "correct score sets 3-0",
-      "odd": 3.45,
-      "inzet": 1.0,
-      "status": "verloren",
-      "resultaat": 0.0,
-      "week": "2026-W50"
-    },
-    {
-      "datum": "2026-12-12",
-      "wedstrijd": "Niels Zonneveld – Gary Mawson",
-      "markt": "correct score sets 3-2",
-      "odd": 11.5,
-      "inzet": 2.0,
-      "status": "verloren",
-      "resultaat": 0.0,
-      "week": "2026-W50"
-    },
-    {
-      "datum": "2026-12-12",
-      "wedstrijd": "James Wade – Beau Greaves",
-      "markt": "correct score sets 3-0",
-      "odd": 3.3,
-      "inzet": 1.0,
-      "status": "verloren",
-      "resultaat": 0.0,
-      "week": "2026-W50"
-    },
-    {
-      "datum": "2026-12-12",
-      "wedstrijd": "Gabriel Clemens – Mal Cuming",
-      "markt": "correct score sets 3-0",
-      "odd": 3.5,
-      "inzet": 1.0,
-      "status": "verloren",
-      "resultaat": 0.0,
-      "week": "2026-W50"
-    },
-    {
-      "datum": "2026-12-12",
-      "wedstrijd": "James Wade – Beau Greaves",
-      "markt": "meeste 180s: Wade",
-      "odd": 2.95,
-      "inzet": 1.0,
-      "status": "verloren",
-      "resultaat": 0.0,
-      "week": "2026-W50"
-    },
-    {
-      "datum": "2026-12-12",
-      "wedstrijd": "Gabriel Clemens – Mal Cuming",
-      "markt": "totaal 180s onder 8.5",
-      "odd": 2.05,
-      "inzet": 1.0,
-      "status": "gewonnen",
-      "resultaat": 2.05,
-      "week": "2026-W50"
-    },
-    {
-      "datum": "2026-12-13",
-      "wedstrijd": "Chris Dobey – Cor Dekker",
-      "markt": "180s Chris Dobey boven 5.5",
-      "odd": 2.17,
-      "inzet": 2.0,
-      "status": "gewonnen",
-      "resultaat": 4.34,
-      "week": "2026-W50"
-    },
-    {
-      "datum": "2026-12-13",
-      "wedstrijd": "Lukas Wenig – Vicky Pruim",
-      "markt": "correct score sets 3-2",
-      "odd": 11.5,
-      "inzet": 1.0,
-      "status": "verloren",
-      "resultaat": 0.0,
-      "week": "2026-W50"
-    }
-  ]
+ "toelichting": "Franks eigen hobby-inzetten bij het WK darts 2026/27, voor de lol. Geen tips of advies.",
+ "bets": [
+  {
+   "datum": "2026-12-12",
+   "wedstrijd": "Cameron Menzies – Jack Drayton",
+   "markt": "correct score sets 3-0",
+   "odd": 2.85,
+   "inzet": 1.0,
+   "status": "verloren",
+   "resultaat": 0.0,
+   "week": "2026-W50"
+  },
+  {
+   "datum": "2026-12-12",
+   "wedstrijd": "Wessel Nijman – Jamai van den Herik",
+   "markt": "correct score sets 3-0",
+   "odd": 1.64,
+   "inzet": 1.0,
+   "status": "verloren",
+   "resultaat": 0.0,
+   "week": "2026-W50"
+  },
+  {
+   "datum": "2026-12-12",
+   "wedstrijd": "Maik Kuivenhoven – Adam Sevada",
+   "markt": "correct score sets 3-0",
+   "odd": 3.45,
+   "inzet": 1.0,
+   "status": "verloren",
+   "resultaat": 0.0,
+   "week": "2026-W50"
+  },
+  {
+   "datum": "2026-12-12",
+   "wedstrijd": "Niels Zonneveld – Gary Mawson",
+   "markt": "correct score sets 3-2",
+   "odd": 11.5,
+   "inzet": 2.0,
+   "status": "verloren",
+   "resultaat": 0.0,
+   "week": "2026-W50"
+  },
+  {
+   "datum": "2026-12-12",
+   "wedstrijd": "James Wade – Beau Greaves",
+   "markt": "correct score sets 3-0",
+   "odd": 3.3,
+   "inzet": 1.0,
+   "status": "verloren",
+   "resultaat": 0.0,
+   "week": "2026-W50"
+  },
+  {
+   "datum": "2026-12-12",
+   "wedstrijd": "Gabriel Clemens – Mal Cuming",
+   "markt": "correct score sets 3-0",
+   "odd": 3.5,
+   "inzet": 1.0,
+   "status": "verloren",
+   "resultaat": 0.0,
+   "week": "2026-W50"
+  },
+  {
+   "datum": "2026-12-12",
+   "wedstrijd": "James Wade – Beau Greaves",
+   "markt": "meeste 180s: Wade",
+   "odd": 2.95,
+   "inzet": 1.0,
+   "status": "verloren",
+   "resultaat": 0.0,
+   "week": "2026-W50"
+  },
+  {
+   "datum": "2026-12-12",
+   "wedstrijd": "Gabriel Clemens – Mal Cuming",
+   "markt": "totaal 180s onder 8.5",
+   "odd": 2.05,
+   "inzet": 1.0,
+   "status": "gewonnen",
+   "resultaat": 2.05,
+   "week": "2026-W50"
+  },
+  {
+   "datum": "2026-12-13",
+   "wedstrijd": "Chris Dobey – Cor Dekker",
+   "markt": "180s Chris Dobey boven 5.5",
+   "odd": 2.17,
+   "inzet": 2.0,
+   "status": "gewonnen",
+   "resultaat": 4.34,
+   "week": "2026-W50"
+  },
+  {
+   "datum": "2026-12-13",
+   "wedstrijd": "Lukas Wenig – Vicky Pruim",
+   "markt": "correct score sets 3-2",
+   "odd": 11.5,
+   "inzet": 1.0,
+   "status": "verloren",
+   "resultaat": 0.0,
+   "week": "2026-W50"
+  }
+ ]
 }
