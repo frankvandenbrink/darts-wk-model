@@ -100,6 +100,16 @@
    "status": "verloren",
    "resultaat": 0.0,
    "week": "2026-W50"
+  },
+  {
+   "datum": "2026-12-14",
+   "wedstrijd": "Ross Smith – Rusty-Jake Rodriguez",
+   "markt": "correct score sets 3-2",
+   "odd": 10.0,
+   "inzet": 1.0,
+   "status": "geplaatst",
+   "resultaat": null,
+   "week": "2026-W51"
   }
  ]
 }
