@@ -117,8 +117,8 @@
    "markt": "totaal 180s under 6.5",
    "odd": 2.7,
    "inzet": 2.0,
-   "status": "open",
-   "resultaat": null,
+   "status": "verloren",
+   "resultaat": 0.0,
    "week": "2026-W51"
   },
   {
@@ -127,8 +127,8 @@
    "markt": "totaal 180s under 8.5",
    "odd": 2.5,
    "inzet": 2.0,
-   "status": "open",
-   "resultaat": null,
+   "status": "verloren",
+   "resultaat": 0.0,
    "week": "2026-W51"
   }
  ]
