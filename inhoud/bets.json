@@ -130,6 +130,26 @@
    "status": "verloren",
    "resultaat": 0.0,
    "week": "2026-W51"
+  },
+  {
+   "datum": "2026-12-16",
+   "wedstrijd": "Rob Owen – David Cameron",
+   "markt": "totaal 180s over 6.5",
+   "odd": 2.7,
+   "inzet": 2.0,
+   "status": "open",
+   "resultaat": null,
+   "week": "2026-W51"
+  },
+  {
+   "datum": "2026-12-16",
+   "wedstrijd": "Kevin Doets – Dawid Herberg",
+   "markt": "180s Kevin Doets over 5.5",
+   "odd": 3.1,
+   "inzet": 1.0,
+   "status": "open",
+   "resultaat": null,
+   "week": "2026-W51"
   }
  ]
 }
