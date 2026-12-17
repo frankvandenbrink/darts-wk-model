@@ -170,6 +170,26 @@
       "status": "gewonnen",
       "resultaat": 5.4,
       "week": "2026-W51"
+    },
+    {
+      "datum": "2026-12-17",
+      "wedstrijd": "Ritchie Edhouse – Darius Labanauskas",
+      "markt": "totaal 180s under 4.5",
+      "odd": 2.55,
+      "inzet": 2.0,
+      "status": "open",
+      "resultaat": null,
+      "week": "2026-W51"
+    },
+    {
+      "datum": "2026-12-17",
+      "wedstrijd": "Dirk van Duijvenbode – Rudie van Staden",
+      "markt": "180s Rudie van Staden under 1.5",
+      "odd": 2.06,
+      "inzet": 2.0,
+      "status": "open",
+      "resultaat": null,
+      "week": "2026-W51"
     }
   ]
 }
