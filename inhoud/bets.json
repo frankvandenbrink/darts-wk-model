@@ -190,6 +190,26 @@
       "status": "verloren",
       "resultaat": 0.0,
       "week": "2026-W51"
+    },
+    {
+      "datum": "2026-12-17",
+      "wedstrijd": "Bradley Brooks – Paul Krohne",
+      "markt": "totaal 180s under 7.5",
+      "odd": 2.22,
+      "inzet": 2.0,
+      "status": "open",
+      "resultaat": null,
+      "week": "2026-W51"
+    },
+    {
+      "datum": "2026-12-17",
+      "wedstrijd": "Gerwyn Price – Raymond Smith",
+      "markt": "180s Gerwyn Price over 5.5",
+      "odd": 2.9,
+      "inzet": 2.0,
+      "status": "open",
+      "resultaat": null,
+      "week": "2026-W51"
     }
   ]
 }
