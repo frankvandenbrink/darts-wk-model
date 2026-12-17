@@ -177,8 +177,8 @@
       "markt": "totaal 180s under 4.5",
       "odd": 2.55,
       "inzet": 2.0,
-      "status": "open",
-      "resultaat": null,
+      "status": "gewonnen",
+      "resultaat": 5.1,
       "week": "2026-W51"
     },
     {
@@ -187,8 +187,8 @@
       "markt": "180s Rudie van Staden under 1.5",
       "odd": 2.06,
       "inzet": 2.0,
-      "status": "open",
-      "resultaat": null,
+      "status": "verloren",
+      "resultaat": 0.0,
       "week": "2026-W51"
     }
   ]
