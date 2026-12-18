@@ -210,6 +210,26 @@
       "status": "verloren",
       "resultaat": 0,
       "week": "2026-W51"
+    },
+    {
+      "datum": "2026-12-18",
+      "wedstrijd": "Ryan Joyce – Leon Weber",
+      "markt": "meeste 180s: Leon Weber",
+      "odd": 2.75,
+      "inzet": 2,
+      "status": "open",
+      "resultaat": null,
+      "week": "2026-W51"
+    },
+    {
+      "datum": "2026-12-18",
+      "wedstrijd": "Peter Wright – Henry Coates",
+      "markt": "meeste 180s: Peter Wright",
+      "odd": 3.85,
+      "inzet": 2,
+      "status": "open",
+      "resultaat": null,
+      "week": "2026-W51"
     }
   ]
 }
