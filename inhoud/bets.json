@@ -250,6 +250,16 @@
       "status": "gewonnen",
       "resultaat": 5.9,
       "week": "2026-W51"
+    },
+    {
+      "datum": "2026-12-19",
+      "wedstrijd": "Luke Woodhouse – Ben Robb",
+      "markt": "totaal 180s: boven 9.5",
+      "odd": 3.15,
+      "inzet": 2,
+      "status": "open",
+      "resultaat": null,
+      "week": "2026-W51"
     }
   ]
 }
