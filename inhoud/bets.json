@@ -237,8 +237,8 @@
       "markt": "totaal 180s: onder 4.5",
       "odd": 3.2,
       "inzet": 1,
-      "status": "open",
-      "resultaat": null,
+      "status": "gewonnen",
+      "resultaat": 3.2,
       "week": "2026-W51"
     },
     {
@@ -247,8 +247,8 @@
       "markt": "180s Danny Noppert: boven 4.5",
       "odd": 2.95,
       "inzet": 2,
-      "status": "open",
-      "resultaat": null,
+      "status": "gewonnen",
+      "resultaat": 5.9,
       "week": "2026-W51"
     }
   ]
