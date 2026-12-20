@@ -260,6 +260,36 @@
       "status": "gewonnen",
       "resultaat": 6.3,
       "week": "2026-W51"
+    },
+    {
+      "datum": "2026-12-20",
+      "wedstrijd": "Cor Dekker – Ian White",
+      "markt": "180s Ian White: onder 2.5",
+      "odd": 2.9,
+      "inzet": 2,
+      "status": "open",
+      "resultaat": null,
+      "week": "2026-W51"
+    },
+    {
+      "datum": "2026-12-20",
+      "wedstrijd": "Jack Drayton – Jeffrey de Graaf",
+      "markt": "180s Jack Drayton: onder 2.5",
+      "odd": 3.6,
+      "inzet": 1,
+      "status": "open",
+      "resultaat": null,
+      "week": "2026-W51"
+    },
+    {
+      "datum": "2026-12-20",
+      "wedstrijd": "Joe Cullen – Scott Williams",
+      "markt": "meeste 180s: Joe Cullen",
+      "odd": 3.35,
+      "inzet": 2,
+      "status": "open",
+      "resultaat": null,
+      "week": "2026-W51"
     }
   ]
 }
