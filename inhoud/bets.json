@@ -290,6 +290,26 @@
       "status": "verloren",
       "resultaat": 0,
       "week": "2026-W51"
+    },
+    {
+      "datum": "2026-12-20",
+      "wedstrijd": "Luke Littler – Adam Sevada",
+      "markt": "totaal 180s: boven 9.5",
+      "odd": 3.45,
+      "inzet": 2,
+      "status": "open",
+      "resultaat": null,
+      "week": "2026-W51"
+    },
+    {
+      "datum": "2026-12-20",
+      "wedstrijd": "Beau Greaves – Gabriel Clemens",
+      "markt": "meeste 180s: Gabriel Clemens",
+      "odd": 3.05,
+      "inzet": 2,
+      "status": "open",
+      "resultaat": null,
+      "week": "2026-W51"
     }
   ]
 }
