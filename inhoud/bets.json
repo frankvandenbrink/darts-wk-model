@@ -317,8 +317,8 @@
       "markt": "meeste 180s: Ritchie Edhouse",
       "odd": 4.25,
       "inzet": 2,
-      "status": "open",
-      "resultaat": null,
+      "status": "verloren",
+      "resultaat": 0,
       "week": "2026-W52"
     },
     {
@@ -327,8 +327,8 @@
       "markt": "180s William O'Connor: onder 3.5",
       "odd": 3.05,
       "inzet": 2,
-      "status": "open",
-      "resultaat": null,
+      "status": "verloren",
+      "resultaat": 0,
       "week": "2026-W52"
     }
   ]
