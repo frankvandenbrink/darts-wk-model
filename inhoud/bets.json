@@ -310,6 +310,26 @@
       "status": "verloren",
       "resultaat": 0,
       "week": "2026-W51"
+    },
+    {
+      "datum": "2026-12-21",
+      "wedstrijd": "William O'Connor – Ritchie Edhouse",
+      "markt": "meeste 180s: Ritchie Edhouse",
+      "odd": 4.25,
+      "inzet": 2,
+      "status": "open",
+      "resultaat": null,
+      "week": "2026-W52"
+    },
+    {
+      "datum": "2026-12-21",
+      "wedstrijd": "William O'Connor – Ritchie Edhouse",
+      "markt": "180s William O'Connor: onder 3.5",
+      "odd": 3.05,
+      "inzet": 2,
+      "status": "open",
+      "resultaat": null,
+      "week": "2026-W52"
     }
   ]
 }
