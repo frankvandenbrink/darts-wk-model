@@ -335,10 +335,10 @@
       "datum": "2026-12-23",
       "wedstrijd": "Luke Woodhouse – Man Lok Leung",
       "markt": "totaal 180s: boven 8.5",
-      "odd": 3.0,
+      "odd": 3,
       "inzet": 2,
-      "status": "open",
-      "resultaat": null,
+      "status": "gewonnen",
+      "resultaat": 6,
       "week": "2026-W52"
     }
   ]
