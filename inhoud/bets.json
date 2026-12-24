@@ -347,8 +347,8 @@
       "markt": "totaal 180s: boven 10.5",
       "odd": 3.45,
       "inzet": 2,
-      "status": "open",
-      "resultaat": null,
+      "status": "verloren",
+      "resultaat": 0,
       "week": "2026-W52"
     },
     {
@@ -357,8 +357,8 @@
       "markt": "meeste 180s: Dave Chisnall",
       "odd": 2.4,
       "inzet": 2,
-      "status": "open",
-      "resultaat": null,
+      "status": "gewonnen",
+      "resultaat": 4.8,
       "week": "2026-W52"
     }
   ]
