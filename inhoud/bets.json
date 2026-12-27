@@ -360,6 +360,26 @@
       "status": "gewonnen",
       "resultaat": 4.8,
       "week": "2026-W52"
+    },
+    {
+      "datum": "2026-12-27",
+      "wedstrijd": "Cor Dekker – Kevin Doets",
+      "markt": "180s Kevin Doets: boven 10.5",
+      "odd": 4.25,
+      "inzet": 2,
+      "status": "open",
+      "resultaat": null,
+      "week": "2026-W52"
+    },
+    {
+      "datum": "2026-12-27",
+      "wedstrijd": "Adam Gawlas – Jermaine Wattimena",
+      "markt": "180s Jermaine Wattimena: onder 4.5",
+      "odd": 3.2,
+      "inzet": 1,
+      "status": "open",
+      "resultaat": null,
+      "week": "2026-W52"
     }
   ]
 }
