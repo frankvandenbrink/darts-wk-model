@@ -367,8 +367,8 @@
       "markt": "180s Kevin Doets: boven 10.5",
       "odd": 4.25,
       "inzet": 2,
-      "status": "open",
-      "resultaat": null,
+      "status": "verloren",
+      "resultaat": 0,
       "week": "2026-W52"
     },
     {
@@ -377,8 +377,8 @@
       "markt": "180s Jermaine Wattimena: onder 4.5",
       "odd": 3.2,
       "inzet": 1,
-      "status": "open",
-      "resultaat": null,
+      "status": "verloren",
+      "resultaat": 0,
       "week": "2026-W52"
     }
   ]
