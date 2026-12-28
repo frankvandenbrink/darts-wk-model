@@ -380,6 +380,26 @@
       "status": "verloren",
       "resultaat": 0,
       "week": "2026-W52"
+    },
+    {
+      "datum": "2026-12-28",
+      "wedstrijd": "Alan Soutar – Niko Springer",
+      "markt": "meeste 180s: Niko Springer",
+      "odd": 3.35,
+      "inzet": 1,
+      "status": "open",
+      "resultaat": null,
+      "week": "2026-W53"
+    },
+    {
+      "datum": "2026-12-28",
+      "wedstrijd": "Justin Hood – Gary Anderson",
+      "markt": "180s Gary Anderson: boven 10.5",
+      "odd": 3.25,
+      "inzet": 1,
+      "status": "open",
+      "resultaat": null,
+      "week": "2026-W53"
     }
   ]
 }
