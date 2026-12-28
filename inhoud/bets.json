@@ -387,8 +387,8 @@
       "markt": "meeste 180s: Niko Springer",
       "odd": 3.35,
       "inzet": 1,
-      "status": "open",
-      "resultaat": null,
+      "status": "verloren",
+      "resultaat": 0,
       "week": "2026-W53"
     },
     {
@@ -397,8 +397,8 @@
       "markt": "180s Gary Anderson: boven 10.5",
       "odd": 3.25,
       "inzet": 1,
-      "status": "open",
-      "resultaat": null,
+      "status": "verloren",
+      "resultaat": 0,
       "week": "2026-W53"
     }
   ]
