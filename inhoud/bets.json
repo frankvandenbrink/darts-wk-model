@@ -407,8 +407,8 @@
       "markt": "totaal 180s: onder 15.5",
       "odd": 2.52,
       "inzet": 2,
-      "status": "open",
-      "resultaat": null,
+      "status": "verloren",
+      "resultaat": 0,
       "week": "2026-W53"
     },
     {
@@ -417,8 +417,8 @@
       "markt": "180s Luke Humphries: boven 8.5",
       "odd": 3.75,
       "inzet": 1,
-      "status": "open",
-      "resultaat": null,
+      "status": "verloren",
+      "resultaat": 0,
       "week": "2026-W53"
     }
   ]
