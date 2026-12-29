@@ -440,6 +440,16 @@
       "status": "verloren",
       "resultaat": 0,
       "week": "2026-W53"
+    },
+    {
+      "datum": "2026-12-29",
+      "wedstrijd": "Luke Littler – Cor Dekker",
+      "markt": "180s Luke Littler: boven 10.5",
+      "odd": 3.25,
+      "inzet": 2,
+      "status": "open",
+      "resultaat": null,
+      "week": "2026-W53"
     }
   ]
 }
