@@ -420,6 +420,16 @@
       "status": "verloren",
       "resultaat": 0,
       "week": "2026-W53"
+    },
+    {
+      "datum": "2026-12-29",
+      "wedstrijd": "Cam Crabtree – Man Lok Leung",
+      "markt": "meeste 180's: Man Lok Leung",
+      "odd": 2.7,
+      "inzet": 2,
+      "status": "open",
+      "resultaat": null,
+      "week": "2026-W53"
     }
   ]
 }
