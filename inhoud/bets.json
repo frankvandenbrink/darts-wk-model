@@ -427,8 +427,8 @@
       "markt": "meeste 180's: Man Lok Leung",
       "odd": 2.7,
       "inzet": 2,
-      "status": "open",
-      "resultaat": null,
+      "status": "gewonnen",
+      "resultaat": 5.4,
       "week": "2026-W53"
     },
     {
@@ -437,8 +437,8 @@
       "markt": "meeste 180's: Raymond van Barneveld",
       "odd": 8.75,
       "inzet": 5,
-      "status": "open",
-      "resultaat": null,
+      "status": "verloren",
+      "resultaat": 0,
       "week": "2026-W53"
     }
   ]
