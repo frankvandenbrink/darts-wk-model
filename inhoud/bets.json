@@ -450,6 +450,26 @@
       "status": "verloren",
       "resultaat": 0,
       "week": "2026-W53"
+    },
+    {
+      "datum": "2026-12-30",
+      "wedstrijd": "Alan Soutar – Cam Crabtree",
+      "markt": "winnaar: Cam Crabtree",
+      "odd": 2.42,
+      "inzet": 5,
+      "status": "open",
+      "resultaat": null,
+      "week": "2026-W53"
+    },
+    {
+      "datum": "2026-12-30",
+      "wedstrijd": "Daryl Gurney – Gary Anderson",
+      "markt": "180s Gary Anderson: boven 9.5",
+      "odd": 2.8,
+      "inzet": 2,
+      "status": "open",
+      "resultaat": null,
+      "week": "2026-W53"
     }
   ]
 }
