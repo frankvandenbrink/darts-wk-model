@@ -447,8 +447,8 @@
       "markt": "180s Luke Littler: boven 10.5",
       "odd": 3.25,
       "inzet": 2,
-      "status": "open",
-      "resultaat": null,
+      "status": "verloren",
+      "resultaat": 0,
       "week": "2026-W53"
     }
   ]
