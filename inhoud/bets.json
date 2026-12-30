@@ -457,8 +457,8 @@
       "markt": "winnaar: Cam Crabtree",
       "odd": 2.42,
       "inzet": 5,
-      "status": "open",
-      "resultaat": null,
+      "status": "verloren",
+      "resultaat": 0,
       "week": "2026-W53"
     },
     {
@@ -467,8 +467,8 @@
       "markt": "180s Gary Anderson: boven 9.5",
       "odd": 2.8,
       "inzet": 2,
-      "status": "open",
-      "resultaat": null,
+      "status": "verloren",
+      "resultaat": 0,
       "week": "2026-W53"
     }
   ]
