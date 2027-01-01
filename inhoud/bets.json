@@ -470,6 +470,16 @@
       "status": "verloren",
       "resultaat": 0,
       "week": "2026-W53"
+    },
+    {
+      "datum": "2027-01-01",
+      "wedstrijd": "Gary Anderson – Ross Smith",
+      "markt": "180s Ross Smith: boven 14.5",
+      "odd": 2.9,
+      "inzet": 2,
+      "status": "open",
+      "resultaat": null,
+      "week": "2026-W53"
     }
   ]
 }
