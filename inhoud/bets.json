@@ -477,8 +477,8 @@
       "markt": "180s Ross Smith: boven 14.5",
       "odd": 2.9,
       "inzet": 2,
-      "status": "open",
-      "resultaat": null,
+      "status": "verloren",
+      "resultaat": 0,
       "week": "2026-W53"
     }
   ]
